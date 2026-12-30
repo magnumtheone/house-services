@@ -161,6 +161,41 @@
             align-items: stretch;
         }
 
+        .team-grid--kisangani:has(.team-bio[open]) {
+            align-items: start;
+        }
+
+        .team-bio {
+            margin-top: 16px;
+        }
+
+        .team-bio summary {
+            list-style: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid var(--hs-gray-border);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .team-bio summary::-webkit-details-marker { display: none; }
+        .team-bio summary:hover { color: var(--hs-red); border-color: var(--hs-red); }
+        .team-bio summary:focus-visible { outline: 2px solid var(--hs-blue); outline-offset: 3px; }
+        .team-bio summary i { transition: transform 0.2s ease; }
+        .team-bio[open] summary i { transform: rotate(180deg); }
+        .team-bio .bio-label-close { display: none; }
+        .team-bio[open] .bio-label-open { display: none; }
+        .team-bio[open] .bio-label-close { display: inline; }
+        .team-bio .team-card-seo { margin-top: 14px; }
+
         .team-grid--kisangani .team-card-img {
             object-position: center;
         }
@@ -580,7 +615,10 @@
                                 <h3 itemprop="name">Cicéron Sengiatiwe LIETE</h3>
                                 <span class="team-card-role" itemprop="jobTitle">Responsable des Ressources Humaines</span>
                                 <span class="team-card-location" itemprop="workLocation"><i class="fas fa-building"></i> <span itemprop="addressLocality">Siège Social - Kisangani</span></span>
-                                <p class="team-card-seo" itemprop="description">Cicéron Sengiatiwe Liete est un expert en communication des organisations, journaliste indépendant, chercheur et collaborateur du Professeur Grégoire Tambwe Soke Beya à l’Université de Kisangani. Titulaire d’un brevet de leader en développement personnel et performance organisationnelle, il assure la gestion des ressources humaines au sein de House Service S.A.S à Kisangani. Son profil polyvalent allie communication, leadership, gestion organisationnelle, animation de cérémonies et expertise en relations humaines.</p>
+                                <details class="team-bio">
+                                    <summary><span class="bio-label-open">Voir la description</span><span class="bio-label-close">Masquer la description</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                                    <p class="team-card-seo" itemprop="description">Cicéron Sengiatiwe Liete est un expert en communication des organisations, journaliste indépendant, chercheur et collaborateur du Professeur Grégoire Tambwe Soke Beya à l’Université de Kisangani. Titulaire d’un brevet de leader en développement personnel et performance organisationnelle, il assure la gestion des ressources humaines au sein de House Service S.A.S à Kisangani. Son profil polyvalent allie communication, leadership, gestion organisationnelle, animation de cérémonies et expertise en relations humaines.</p>
+                                </details>
                                 <meta itemprop="affiliation" content="House Service S.A.S">
                                 <meta itemprop="worksFor" content="House Service S.A.S">
                                 <meta itemprop="organization" content="House Service S.A.S">
@@ -593,7 +631,10 @@
                                 <h3 itemprop="name">David MBULA WAWINA</h3>
                                 <span class="team-card-role" itemprop="jobTitle">Webmaster, consultant digital et chargé de communication</span>
                                 <span class="team-card-location" itemprop="workLocation"><i class="fas fa-building"></i> <span itemprop="addressLocality">Siège Social - Kisangani</span></span>
-                                <p class="team-card-seo" itemprop="description">David MBULA WAWINA, également connu sous le nom de David WAWINA ou de son surnom Magnum, est un professionnel du numérique, du web et de la communication digitale au service de House Service S.A.S à Kisangani. Il pilote la présence en ligne, la stratégie de communication, le design visuel et les outils numériques qui renforcent la visibilité de l’entreprise. Fort de compétences en développement web, gestion de contenu, création de solutions digitales et optimisation de la communication institutionnelle, il contribue à la modernisation de l’image et de l’accessibilité de House Service sur le marché local et digital.</p>
+                                <details class="team-bio">
+                                    <summary><span class="bio-label-open">Voir la description</span><span class="bio-label-close">Masquer la description</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                                    <p class="team-card-seo" itemprop="description">David MBULA WAWINA, également connu sous le nom de David WAWINA ou de son surnom Magnum, est un professionnel du numérique, du web et de la communication digitale au service de House Service S.A.S à Kisangani. Il pilote la présence en ligne, la stratégie de communication, le design visuel et les outils numériques qui renforcent la visibilité de l’entreprise. Fort de compétences en développement web, gestion de contenu, création de solutions digitales et optimisation de la communication institutionnelle, il contribue à la modernisation de l’image et de l’accessibilité de House Service sur le marché local et digital.</p>
+                                </details>
                                 <meta itemprop="alternateName" content="David MBULA">
                                 <meta itemprop="alternateName" content="MBULA WAWINA David">
                                 <meta itemprop="affiliation" content="House Service S.A.S">
@@ -607,7 +648,10 @@
                                 <h3 itemprop="name">Brigitte Bita BOTENDE</h3>
                                 <span class="team-card-role" itemprop="jobTitle">Manager</span>
                                 <span class="team-card-location" itemprop="workLocation"><i class="fas fa-building"></i> <span itemprop="addressLocality">Siège Social - Kisangani</span></span>
-                                <p class="team-card-seo" itemprop="description">Informaticienne spécialisée en gestion des entreprises et en entrepreneuriat, Brigitte Bita BOTENDE est également biochimiste et conseillère privée en biologie. Elle est Manager de House Service à Kisangani.</p>
+                                <details class="team-bio">
+                                    <summary><span class="bio-label-open">Voir la description</span><span class="bio-label-close">Masquer la description</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                                    <p class="team-card-seo" itemprop="description">Informaticienne spécialisée en gestion des entreprises et en entrepreneuriat, Brigitte Bita BOTENDE est également biochimiste et conseillère privée en biologie. Elle est Manager de House Service à Kisangani.</p>
+                                </details>
                                 <meta itemprop="affiliation" content="House Service S.A.S">
                                 <meta itemprop="worksFor" content="House Service S.A.S">
                             </div>
