@@ -302,6 +302,13 @@
             </div>
 
             <form id="feedbackForm" class="mt-6 sm:mt-8 no-print">
+<div class="privacy-ack" style="margin:16px 0;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;text-align:left;color:#26364a;font-size:0.86rem;line-height:1.5;">
+  <label style="display:flex;align-items:flex-start;gap:10px;font-size:inherit;font-weight:500;cursor:pointer;margin:0;">
+    <input type="checkbox" name="politique_confidentialite" value="Prise de connaissance - version du 16/12/2026" required style="width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#19609e;">
+    <span>J’ai pris connaissance de la <a href="/pages/politique-confidentialite.html" target="_blank" rel="noopener" style="color:#19609e;text-decoration:underline;font-weight:700;">politique de confidentialité</a>.</span>
+  </label>
+  <p style="margin:8px 0 0 28px;font-size:0.78rem;color:#526174;">Les informations envoyées via ce formulaire sont transmises par Web3Forms pour le traitement de votre demande.</p>
+</div>
                 <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
                     <button type="button" class="btn btn-secondary flex-1 sm:flex-none text-sm sm:text-base" onclick="window.print()">Imprimer</button>
                     <button id="submitBtn" type="submit" class="btn btn-primary flex-1 sm:flex-none text-sm sm:text-base">Envoyer</button>
@@ -340,6 +347,7 @@
                         <li><a href="/pages/nos-villes.html">Nos villes</a></li>
                         <li><a href="/pages/partenaires.html">Partenaires</a></li>
                         <li><a href="/#blog">Blog</a></li>
+                        <li><a href="/pages/politique-confidentialite.html">Politique de confidentialité</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -408,6 +416,7 @@
             submitBtn.textContent = 'Envoi...';
 
             const data = collectFormData();
+            data.politique_confidentialite = e.target.querySelector('input[name="politique_confidentialite"]:checked').value;
 
             try {
                 const w3 = await postToWeb3Forms(data);
