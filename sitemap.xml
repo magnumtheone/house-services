@@ -102,4 +102,6 @@
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
+  <!-- CMS_BLOG_URLS_START -->
+  <!-- CMS_BLOG_URLS_END -->
 </urlset>
