@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: magnumtheone/house-services
+  branch: main
+  base_url: https://house-service-cms-auth.hs-chatbot.workers.dev
+  auth_endpoint: auth
+  auth_scope: public_repo
+  open_authoring: true
+publish_mode: editorial_workflow
+locale: fr
+site_url: https://house-servicerdc.com
+display_url: https://house-servicerdc.com
+logo_url: https://house-servicerdc.com/images/house-service-logo-2027.png
+media_folder: images/blog/cms
+public_folder: /images/blog/cms
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+collections:
+  - name: articles
+    label: Articles du blog
+    label_singular: Article
+    folder: content/blog
+    create: true
+    delete: false
+    format: json
+    extension: json
+    slug: '{{slug}}'
+    identifier_field: title
+    summary: '{{title}} — {{date}} — {{author}}'
+    sortable_fields: [date, title, author]
+    editor:
+      preview: true
+    fields:
+      - {label: Titre, name: title, widget: string, required: true}
+      - {label: Résumé pour la carte et les moteurs de recherche, name: description, widget: text, required: true, pattern: ['^.{1,350}$', '350 caractères maximum']}
+      - {label: Auteur, name: author, widget: string}
+      - {label: Catégorie, name: category, widget: select, options: [Actualités, Services, Recrutement, Partenariats, Conseils, Entrepreneuriat, Visibilité digitale], default: Actualités}
+      - {label: Date de publication, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false}
+      - {label: "Photo de couverture (JPG, PNG ou WebP)", name: image, widget: image, choose_url: false}
+      - {label: Description accessible de la photo, name: image_alt, widget: string}
+      - {label: Contenu de l’article, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list, code], editor_components: [image]}

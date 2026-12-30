@@ -1,0 +1,35 @@
+name: Générer le blog House Service
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/blog/**'
+      - 'cms/article-template.html'
+      - 'cms/generate-blog.mjs'
+      - '.github/workflows/publier-blog.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: house-service-blog-main
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Générer et valider les pages
+        run: node cms/generate-blog.mjs
+      - name: Enregistrer uniquement les sorties du blog
+        shell: bash
+        run: |
+          git add index.html sitemap.xml
+          git add -A -- pages/blog
+          if git diff --cached --name-only | grep -Ev '^(index\.html|sitemap\.xml|pages/blog/cms-[a-z0-9-]+\.html)$'; then echo 'Fichier inattendu'; exit 1; fi
+          if git diff --cached --quiet; then echo "Aucune modification"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Générer les articles du blog [skip ci]"
+          git push origin HEAD:main
