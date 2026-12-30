@@ -5,6 +5,6 @@
   "author": "Test technique",
   "image_alt": "Image de test",
   "date": "2026-12-30",
-  "body": "Brouillon de vérification, sans publication.",
+  "body": "Brouillon de vérification, sans publication.\n\n![Image dans le texte](/images/blog/cms/cms-diagnostic-20261230.png)",
   "image": "/images/blog/cms/cms-diagnostic-20261230.png"
 }
