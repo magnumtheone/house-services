@@ -153,6 +153,12 @@
             margin-top: 60px;
         }
 
+        .team-grid--kisangani {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 960px;
+            margin-inline: auto;
+        }
+
         .team-card {
             background: var(--bg-primary);
             border-radius: 16px;
@@ -534,10 +540,31 @@
                     <p style="font-size: 1.05rem; color: var(--text-secondary); max-width: 600px; margin: 16px auto;">Les talents dévoués qui font de House Service une référence en matière de qualité et de professionnalisme.</p>
                 </div>
 
-                <!-- Secrétariat Kisangani -->
+                <!-- Équipe du siège de Kisangani -->
                 <div style="margin-bottom: 60px;">
                     <h3 class="team-section-title"><i class="fas fa-map-marker-alt" style="color: var(--hs-blue); margin-right: 10px;"></i>Siège - Kisangani</h3>
-                    <div class="team-grid">
+                    <div class="team-grid team-grid--kisangani" id="equipe-kisangani">
+                        <article class="team-card" itemscope itemtype="https://schema.org/Person">
+                            <img src="../images/brigitte-bita-botende.webp" alt="Brigitte Bita BOTENDE - Manager chez House Service Kisangani" class="team-card-img" itemprop="image" loading="lazy" width="640" height="640">
+                            <div class="team-card-body">
+                                <h3 itemprop="name">Brigitte Bita BOTENDE</h3>
+                                <span class="team-card-role" itemprop="jobTitle">Manager</span>
+                                <span class="team-card-location" itemprop="workLocation"><i class="fas fa-building"></i> <span itemprop="addressLocality">Siège Social - Kisangani</span></span>
+                                <p class="team-card-seo" itemprop="description">Informaticienne spécialisée en gestion des entreprises et en entrepreneuriat, Brigitte Bita BOTENDE est également biochimiste et conseillère privée en biologie. Elle est Manager de House Service à Kisangani.</p>
+                                <meta itemprop="affiliation" content="House Service S.A.S">
+                                <meta itemprop="worksFor" content="House Service S.A.S">
+                            </div>
+                        </article>
+                        <article class="team-card" itemscope itemtype="https://schema.org/Person">
+                            <img src="../images/grace-saido.webp" alt="Grace SAIDO - Secrétaire chez House Service Kisangani" class="team-card-img" itemprop="image" loading="lazy" width="640" height="640">
+                            <div class="team-card-body">
+                                <h3 itemprop="name">Grace SAIDO</h3>
+                                <span class="team-card-role" itemprop="jobTitle">Secrétaire</span>
+                                <span class="team-card-location" itemprop="workLocation"><i class="fas fa-building"></i> <span itemprop="addressLocality">Siège Social - Kisangani</span></span>
+                                <meta itemprop="affiliation" content="House Service S.A.S">
+                                <meta itemprop="worksFor" content="House Service S.A.S">
+                            </div>
+                        </article>
                         <article class="team-card" itemscope itemtype="https://schema.org/Person">
                             <img src="../images/sec.webp" alt="Cicéron Sengiatiwe Liete - Responsable des ressources humaines chez House Service Kisangani" class="team-card-img" itemprop="image">
                             <div class="team-card-body">
