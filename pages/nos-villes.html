@@ -32,7 +32,8 @@
     
     <meta name="twitter:title" content="Nos Villes | House Service RDC">
     <meta name="twitter:description" content="Kisangani, Goma, Kinshasa — découvrez nos implantations et services locaux.">
-    <script type="application/ld+json">
+    <!-- HS_SERVICES_SUSPENDUS : Anciennes données structurées
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -85,6 +86,64 @@
             "addressCountry": "CD"
           },
           "services": ["Ménage", "Sécurité", "Garde d'enfants", "Personnel qualifié"]
+        }
+      ]
+    }
+    </script>
+-->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Accueil",
+              "item": "https://house-servicerdc.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Nos Villes",
+              "item": "https://house-servicerdc.com/pages/nos-villes.html"
+            }
+          ]
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://house-servicerdc.com/#kisangani",
+          "name": "House Service Kisangani (Siège Social)",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kisangani",
+            "addressCountry": "CD"
+          },
+          "telephone": "+243840665620"
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://house-servicerdc.com/#goma",
+          "name": "House Service Goma",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Goma",
+            "addressCountry": "CD"
+          },
+          "services": ["Ménage", "Garde d'enfants", "Personnel qualifié"]
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://house-servicerdc.com/#kinshasa",
+          "name": "House Service Kinshasa",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Kinshasa",
+            "addressCountry": "CD"
+          },
+          "services": ["Ménage", "Garde d'enfants", "Personnel qualifié"]
         }
       ]
     }
@@ -425,16 +484,21 @@
                     <div class="dropdown-menu">
                         <a href="/pages/en-savoir-plus-services.html" class="drop-item">
                             <span class="drop-icon"><i class="fas fa-concierge-bell" aria-hidden="true"></i></span>
-                            <span class="drop-text"><strong>Tous nos services</strong><span>Ménage, sécurité, garde d'enfants…</span></span>
+                            <!-- HS_SERVICES_SUSPENDUS : Ancien libellé du menu
+<span class="drop-text"><strong>Tous nos services</strong><span>Ménage, sécurité, garde d'enfants…</span></span>
+-->
+<span class="drop-text"><strong>Tous nos services</strong><span>Ménage, garde d'enfants…</span></span>
                         </a>
                         <a href="/pages/en-savoir-plus-tarifs.html" class="drop-item">
                             <span class="drop-icon"><i class="fas fa-tags" aria-hidden="true"></i></span>
                             <span class="drop-text"><strong>Tarifs &amp; paiement</strong><span>Formules et moyens de paiement</span></span>
                         </a>
-                        <a href="/#vidange-service" class="drop-item">
+                        <!-- HS_SERVICES_SUSPENDUS : Lien vidange du menu
+<a href="/#vidange-service" class="drop-item">
                             <span class="drop-icon"><i class="fas fa-truck" aria-hidden="true"></i></span>
                             <span class="drop-text"><strong>Vidange</strong><span>Fosses septiques et assainissement</span></span>
                         </a>
+-->
                         <a href="/#verifier-agent" class="drop-item">
                             <span class="drop-icon"><i class="fas fa-user-check" aria-hidden="true"></i></span>
                             <span class="drop-text"><strong>Vérifier un agent</strong><span>Authentifier un agent House Service</span></span>
@@ -595,7 +659,10 @@
                         </div>
                     </div>
                     <div class="city-img" style="height: 280px;">
-                        <img src="../images/kin/echangeur.JPG" alt="Kinshasa - Sécurité" loading="lazy">
+                        <!-- HS_SERVICES_SUSPENDUS : ancien texte alternatif
+<img src="../images/kin/echangeur.JPG" alt="Kinshasa - Sécurité" loading="lazy">
+-->
+<img src="../images/kin/echangeur.JPG" alt="Échangeur de Kinshasa" loading="lazy">
                         <div class="city-img-overlay">
                             <span><i class="fas fa-shield-alt"></i> Echangeur de Kinshasa</span>
                         </div>
@@ -836,7 +903,7 @@
     </div>
 
     <!-- Chatbot AI — Gemini -->
-    <script src="../js/chatbot.js"></script>
+    <script src="../js/chatbot.js?v=20261230-services"></script>
 
     <!-- Comments Modal Script -->
     <script>
