@@ -61,7 +61,12 @@ export function validate(slug,p){
 export function renderArticle(p,template){
   const words=p.body.trim().split(/\s+/).length;
   const entries={TITLE:p.title,DESCRIPTION:p.description,AUTHOR:p.author,CATEGORY:p.category,ALT:p.alt,IMAGE:p.image,URL:p.url,DATE:new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(p.date+'T12:00:00Z')),READ_TIME:Math.max(1,Math.ceil(words/200))};
-  let output=template.replace(/\{\{([A-Z_]+)\}\}/g,(token,key)=>key==='BODY'?markdown(p.body):Object.hasOwn(entries,key)?escapeHtml(entries[key]):(()=>{throw new Error('Variable inconnue '+token)})());
+  const authorKey=p.author.trim().replace(/\s+/g,' ').toLowerCase();
+  const davidAuthors=new Set(['david mbula wawina','david wawina mbula','david m. wawina']);
+  const authorDisplay=davidAuthors.has(authorKey)
+    ? '<a href="/pages/about.html#david-mbula-wawina" style="color:inherit;text-decoration:underline;text-underline-offset:3px;" title="Voir le profil de David MBULA WAWINA">'+escapeHtml(p.author)+'</a>'
+    : escapeHtml(p.author);
+  let output=template.replace(/\{\{([A-Z_]+)\}\}/g,(token,key)=>key==='BODY'?markdown(p.body):key==='AUTHOR_DISPLAY'?authorDisplay:Object.hasOwn(entries,key)?escapeHtml(entries[key]):(()=>{throw new Error('Variable inconnue '+token)})());
   return '<!-- Généré par House Service CMS. Éditer la source JSON, pas ce HTML. -->\n'+output;
 }
 export function card(p){
