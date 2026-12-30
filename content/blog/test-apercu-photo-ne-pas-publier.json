@@ -1,0 +1,10 @@
+{
+  "category": "Actualités",
+  "title": "Test aperçu photo — ne pas publier",
+  "description": "Vérification technique.",
+  "author": "Test technique",
+  "image_alt": "Couverture de test",
+  "date": "2026-12-30",
+  "image": "images/blog/cms/cms-diagnostic-20261230.png",
+  "body": "![Image de test dans le texte](images/blog/cms/cms-diagnostic-20261230.png)"
+}
