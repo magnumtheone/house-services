@@ -892,6 +892,7 @@
                         <li><a href="/pages/nos-villes.html">Nos villes</a></li>
                         <li><a href="/pages/partenaires.html">Partenaires</a></li>
                         <li><a href="/#blog">Blog</a></li>
+                        <li><a href="/pages/politique-confidentialite.html">Politique de confidentialité</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1098,7 +1099,14 @@
                     <textarea id="commentText" name="message" rows="4" required placeholder="Partagez vos impressions..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit;"></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer</button>
+                <div class="privacy-ack" style="margin:16px 0;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;text-align:left;color:#26364a;font-size:0.86rem;line-height:1.5;">
+  <label style="display:flex;align-items:flex-start;gap:10px;font-size:inherit;font-weight:500;cursor:pointer;margin:0;">
+    <input type="checkbox" name="politique_confidentialite" value="Prise de connaissance - version du 16/12/2026" required style="width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#19609e;">
+    <span>J’ai pris connaissance de la <a href="/pages/politique-confidentialite.html" target="_blank" rel="noopener" style="color:#19609e;text-decoration:underline;font-weight:700;">politique de confidentialité</a>.</span>
+  </label>
+  <p style="margin:8px 0 0 28px;font-size:0.78rem;color:#526174;">Les informations envoyées via ce formulaire sont transmises par Web3Forms pour le traitement de votre demande.</p>
+</div>
+<button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer</button>
             </form>
 
             <!-- Success Message -->
@@ -1122,6 +1130,7 @@
         </div>
         <div class="chat-body" id="chat-body">
             <div class="msg bot">Bonjour ! Je suis l'IA de House Service. Comment puis-je vous aider aujourd'hui ? (Services, Tarifs, Recrutement...)</div>
+            <p style="font-size:0.75rem;color:var(--text-secondary,#526174);margin:4px 0;line-height:1.45;">Les messages sont traités par le service d’IA Google Gemini. Évitez les données personnelles sensibles. <a href="/pages/politique-confidentialite.html" target="_blank" rel="noopener" style="text-decoration:underline;">Politique de confidentialité</a>.</p>
         </div>
         <div class="typing" id="typing-indicator">House AI écrit...</div>
         <div class="chat-footer">
@@ -1175,6 +1184,7 @@
             const message = document.getElementById('commentText').value;
 
             const formData = new FormData();
+            formData.append('politique_confidentialite', e.target.querySelector('input[name="politique_confidentialite"]:checked').value);
             formData.append('access_key', '671f2ae1-9b9d-41ec-a26a-c088c4712aaa');
             formData.append('name', name);
             formData.append('email', email);
