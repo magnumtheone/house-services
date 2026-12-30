@@ -12,7 +12,7 @@ site_url: https://house-servicerdc.com
 display_url: https://house-servicerdc.com
 logo_url: https://house-servicerdc.com/images/house-service-logo-2027.png
 media_folder: images/blog/cms
-public_folder: /images/blog/cms
+public_folder: images/blog/cms
 slug:
   encoding: ascii
   clean_accents: true
@@ -28,6 +28,7 @@ collections:
     extension: json
     slug: '{{slug}}'
     identifier_field: title
+    preview_path: pages/blog/cms-{{slug}}.html
     summary: '{{title}} — {{date}} — {{author}}'
     sortable_fields: [date, title, author]
     editor:

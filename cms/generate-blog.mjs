@@ -11,6 +11,7 @@ const URL_END = '<!-- CMS_BLOG_URLS_END -->';
 export const escapeHtml = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = (url, image=false) => {
   if (typeof url !== 'string' || /[\u0000-\u0020<>"'\\]/.test(url)) return '';
+  if (image && url.startsWith('images/')) url = '/' + url;
   if (image) return /^\/images\/[a-zA-Z0-9_./%()-]+\.(?:png|jpe?g|webp|gif)$/i.test(url) && !url.includes('..') ? url : '';
   if (/^\/[^/]/.test(url) && !url.includes('..')) return url;
   if (/^#[A-Za-z0-9_-]+$/.test(url)) return url;
