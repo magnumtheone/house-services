@@ -1,0 +1,10 @@
+{
+  "category": "Actualités",
+  "title": "Test technique CMS — ne pas publier",
+  "description": "Brouillon technique pour vérifier les images.",
+  "author": "Test technique",
+  "image_alt": "Image de test",
+  "date": "2026-12-30",
+  "body": "Brouillon de vérification, sans publication.",
+  "image": "/images/blog/cms/cms-diagnostic-20261230.png"
+}
